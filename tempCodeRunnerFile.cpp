@@ -106,36 +106,30 @@
 
     void solve ()
     {     
-        string s ;
-        cin >> s ;
+        vector<int> v ( 7 , 0 ) ;
 
-        stack<char> st ;
+        For(0,7) cin >> v[i] ;
 
-        for ( auto u : s )
+        vector<int> ans ;
+        int cnt = 0 ;
+        for ( int i = 0 ; i < 7 ; i++ )
         {
-            if (st.empty())
-            {
-                st.push(u);
-            }
-            else 
-            {
-                if ( st.top() == u )
-                {
-                    st.pop();
-                }
-                else st.push(u);
-            }
+            if ( v[i] < 0 ) cnt++;
         }
 
-        string ans = "" ;
-
-        while (!st.empty())
+        for ( int i = 0 ; i < 7 ; i++ )
         {
-            ans+=st.top();
-            st.pop();
+            int sum = v[i];
+            for ( int j = 0 ; j < 7 ; j++ )
+            {
+                if( i == j ) continue;
+                sum += -v[j] ;
+            }
+            ans.pb (sum);
         }
-        reverse(all(ans));
-        cout << ans << endl;
+
+        cout << max_element(all(v)) << endl;
+
     }
 
     int32_t main()
@@ -145,7 +139,7 @@
 
 
     int tc = 1 ;
-    //cin >> tc ;
+    cin >> tc ;
 
     for ( int i = 1 ; i <= tc ; i++ )
     {

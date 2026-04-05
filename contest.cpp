@@ -106,37 +106,18 @@
 
     void solve ()
     {     
-        string s ;
-        cin >> s ;
+        int n ;
+        cin >> n ;
 
-        stack<char> st ;
-
-        for ( auto u : s )
+        int a = 1 ;
+        vector<int> ans;
+        for ( int i = 1 ; i <= n ; i++ )
         {
-            if (st.empty())
-            {
-                st.push(u);
-            }
-            else 
-            {
-                if ( st.top() == u )
-                {
-                    st.pop();
-                }
-                else st.push(u);
-            }
+            ans.pb ( i*(i+1) ) ;
+            
         }
 
-        string ans = "" ;
-
-        while (!st.empty())
-        {
-            ans+=st.top();
-            st.pop();
-        }
-        reverse(all(ans));
-        cout << ans << endl;
-        
+        autoloop(ans);
     }
 
     int32_t main()
@@ -146,7 +127,7 @@
 
 
     int tc = 1 ;
-    //cin >> tc ;
+    cin >> tc ;
 
     for ( int i = 1 ; i <= tc ; i++ )
     {
